@@ -1,5 +1,17 @@
 #!/bin/bash
-# Simple launcher - runs the app directly via Python (for development)
+# Launcher script - runs Road Rash 3D directly or opens the Game Launcher
 cd "$(dirname "$0")"
-source venv/bin/activate
-PYTHONPATH=src python3 src/main.py
+
+if [ -x "venv/bin/python" ]; then
+    PYTHON="venv/bin/python"
+elif [ -x ".venv/bin/python" ]; then
+    PYTHON=".venv/bin/python"
+else
+    PYTHON="python3"
+fi
+
+if [ "$1" = "--launcher" ]; then
+    PYTHONPATH=src "$PYTHON" src/main.py
+else
+    PYTHONPATH=src "$PYTHON" src/roadrash.py
+fi
